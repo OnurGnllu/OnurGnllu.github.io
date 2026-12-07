@@ -249,7 +249,7 @@ pre .c{color:#8fb3a1}pre .k{color:#e0a15a}
   <div class="ghtop">
     <div>
       <h2>GitHub'da açık çalışmalar</h2>
-      <p class="lead">Kart tasarımından buluta tek zincir: Altium'da çizdiğim kartlar, üzerlerinde çalışan STM32, PIC ve AVR firmware'leri, onlarla konuşan C# ve Python araçları, verinin aktığı MQTT ve InfluxDB. Endüstriyel kodu paylaşamadığım için bu repolar kişisel projelerimin ve öğrenme yolculuğumun izi.</p>
+      <p class="lead">Kart tasarımından buluta tek zincir: Altium'da çizdiğim kartlar, üzerlerinde çalışan STM32, PIC ve AVR firmware'leri, FPGA'da VHDL ile sayısal tasarımlar, onlarla konuşan C# ve Python araçları, verinin aktığı MQTT ve InfluxDB. Endüstriyel kodu paylaşamadığım için bu repolar kişisel projelerimin ve öğrenme yolculuğumun izi.</p>
       <a class="btn solid" href="https://github.com/OnurGnllu" style="margin-top:8px">github.com/OnurGnllu</a>
     </div>
     <div>
@@ -258,7 +258,7 @@ pre .c{color:#8fb3a1}pre .k{color:#e0a15a}
     </div>
   </div>
   <div class="feat">
-    <div><b>16 bitlik ALU</b><span>VHDL'de 13 modül, 14 işlem, Carry/Zero bayrakları</span></div>
+    <div><b>FPGA'da 16 bitlik ALU</b><span>VHDL'de 13 modül, 14 işlem, Carry/Zero bayrakları</span></div>
     <div><b>Kart + firmware</b><span>BLDC sürücü ve shift register kartlarının hem PCB'si hem kodu</span></div>
     <div><b>El takibi modülü</b><span>Yeniden kullanılabilir sınıf, üzerine 7 uygulama</span></div>
     <div><b>Seri port + MQTT</b><span>Kartla PC'yi, PC'yi buluta bağlayan C# aracı</span></div>
@@ -398,12 +398,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.gb');if(b)slide
 document.addEventListener('keydown',e=>{const el=document.activeElement;if(el&&el.classList.contains('gal')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();slide(el.id.slice(1),e.key==='ArrowRight'?1:-1)}});
 
 /* github */
-const LC={"C":"#a8b9cc","C++":"#f34b7d","C#":"#7fd36b","Java":"#e0a15a","Python":"#6fa8dc","VHDL":"#c9a2f0","Altium":"#e8d36a","Qt":"#41cd52","Android":"#3ddc84"};
+const LC={"C":"#a8b9cc","C++":"#f34b7d","C#":"#7fd36b","Java":"#e0a15a","Python":"#6fa8dc","VHDL":"#c9a2f0","Altium":"#e8d36a","FPGA":"#c9a2f0","Qt":"#41cd52","Android":"#3ddc84"};
 const R=[
  ["Gömülü sistemler ve donanım",[
   ["embedded-systems","STM32 (HAL, TIM/PWM, ADC kesmesi, LCD), PIC16F, AVR register programlama ve ESP8266: motor kontrolü, servo, BLDC sürücü, Wi-Fi web sunucusu, MQTT ve ThingSpeak.",["C","C++"],2022],
   ["pcb-designs","Altium kartları: STM32F100R8 geliştirme kartı, buck ve boost dönüştürücü (Excel hesabı, PSIM simülasyonu), ATmega328 BLDC sürücü, STM32 ADC kartı. Kartların firmware'i embedded-systems'te.",["Altium"],2022],
-  ["fpga-vhdl-quartus-designs","Cyclone IV için VHDL: 13 alt modülden oluşan, 14 işlemli 16 bitlik ALU (Carry ve Zero bayrakları), yarım/tam toplayıcı, mantık kapıları.",["VHDL"],2024]]],
+  ["fpga-vhdl-quartus-designs","Intel Cyclone IV FPGA için VHDL: 13 alt modülden oluşan, 14 işlemli 16 bitlik ALU (Carry ve Zero bayrakları), yarım/tam toplayıcı, mantık kapıları.",["VHDL"],2024]]],
  ["Masaüstü, mobil ve IoT",[
   ["python-vision-iot","MediaPipe el takibi modülü ve üzerine sanal fare, hesap makinesi, ses kontrolü, oyunlar; yüz tanımalı yoklama ve MQTT ile kapı kontrolü; PyQt5 arayüzler.",["Python"],2022],
   ["csharp-desktop-tools","Kartları test etmek için C# WinForms seri port terminali ve M2Mqtt tabanlı MQTT istemcisi; beslenme hesaplayıcı.",["C#"],2023],
@@ -425,7 +425,7 @@ const PB=[["A Novel Calculation Method for Half-Bridge Series Resonant Inverter 
 document.getElementById('pubs').innerHTML=PB.map(p=>`<div class="pub"><b>${esc(p[0])}</b><span>${esc(p[1])}</span><p>${esc(p[2])}</p></div>`).join('');
 
 /* stack */
-const S=[["STM32 çevre birimleri",["TIMER","PWM","ADC","DAC","Kesmeler (ISR)","Watchdog (WDT)","UART","RS232","SPI","I2C"]],["Diller",["C","C++","C#","Python","Java","VHDL","MATLAB"]],["Gömülü",["Durum makinesi (FSM)","STM32 HAL","STM32CubeIDE","Keil MDK","PSoC Creator","AVR register","Arduino","PIC (CCS C)","ESP8266 / NodeMCU"]],["IoT ve veri",["MQTT","InfluxDB","Telegraf","MySQL","PostgreSQL","ThingSpeak","Adafruit IO"]],["Uygulama",["C# WinForms","Qt Widgets","PyQt5","Android","Spring Boot","OpenCV","MediaPipe"]],["Donanım ve simülasyon",["Altium Designer","Creepage/clearance, DFM","LTspice","PSIM","PSpice","Simulink","Proteus","Quartus"]],["Atölye ve manyetik",["SMD/THT lehimleme","PCB onarımı","Prototip üretimi","HF trafo ve rezonans bobini tasarımı","Endüktans/kuplaj testleri","BOM yönetimi"]],["Doğrulama",["Osiloskop + akım/dif. prob","Güç analizörü","Termal kamera","LISN / EMI alıcı","LCR metre"]],["Süreç",["EN 55014-1/-2","IATF 16949","APQP/PPAP","D-FMEA / P-FMEA","SPC / MSA","NPD","DFM","Git"]]];
+const S=[["STM32 çevre birimleri",["TIMER","PWM","ADC","DAC","Kesmeler (ISR)","Watchdog (WDT)","UART","RS232","SPI","I2C"]],["Diller",["C","C++","C#","Python","Java","VHDL","MATLAB"]],["Gömülü",["Durum makinesi (FSM)","STM32 HAL","STM32CubeIDE","Keil MDK","PSoC Creator","AVR register","Arduino","PIC (CCS C)","ESP8266 / NodeMCU"]],["IoT ve veri",["MQTT","InfluxDB","Telegraf","MySQL","PostgreSQL","ThingSpeak","Adafruit IO"]],["Uygulama",["C# WinForms","Qt Widgets","PyQt5","Android","Spring Boot","OpenCV","MediaPipe"]],["Donanım ve simülasyon",["Altium Designer","Creepage/clearance, DFM","LTspice","PSIM","PSpice","Simulink","Proteus","Quartus"]],["FPGA",["VHDL","Intel Quartus Prime","Cyclone IV","Hiyerarşik tasarım (component / port map)","Dalga formu simülasyonu"]],["Atölye ve manyetik",["SMD/THT lehimleme","PCB onarımı","Prototip üretimi","HF trafo ve rezonans bobini tasarımı","Endüktans/kuplaj testleri","BOM yönetimi"]],["Doğrulama",["Osiloskop + akım/dif. prob","Güç analizörü","Termal kamera","LISN / EMI alıcı","LCR metre"]],["Süreç",["EN 55014-1/-2","IATF 16949","APQP/PPAP","D-FMEA / P-FMEA","SPC / MSA","NPD","DFM","Git"]]];
 document.getElementById('stk').innerHTML=S.map(s=>`<div class="sk"><h3>${esc(s[0])}</h3><div>${s[1].map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`).join('');
 
 const C=[["EMC Days","Würth Elektronik · 2025"],["STM32CubeIDE ve HAL ile STM32 programlama","Udemy · 2022"],["Python 201","Turkcell Geleceği Yazanlar · 2022"],["Arduino 201","Turkcell Geleceği Yazanlar · 2022"],["Nesnelerin İnterneti ve Güvenliği","BTK Akademi · 2022"],["Python Eğitimi","İstanbul İşletme Enstitüsü · 2020"],["IATF 16949 ve ISO 19011 İç Denetçi","Nova Akademi · 2022"],["APQP-PPAP, D-FMEA, P-FMEA, SPC, MSA","Nova Akademi · 2023"],["Risk bazlı süreç yönetimi","Nova Akademi · 2022"],["Smart Relay ve Micro PLC","Elginkan Vakfı · 2021"],["İngilizce eğitimi","İstanbul İşletme Enstitüsü · 2020"]];
