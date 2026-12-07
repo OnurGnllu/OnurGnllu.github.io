@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onur Gönüllü Portfolyo</title>
+<meta name="claude:search" content="Gömülü yazılım ve güç elektroniği mühendisi için tek sayfalık geliştirici portfolyo sitesi. Deneyim, firmware mimarisi, görsel galerili endüstriyel indüksiyon ocağı projeleri, laboratuvar, gruplanmış GitHub repoları ve öne çıkan işler, patentler ve yayınlar bölümleri var. Koyu PCB yeşili zemin, bakır izler ve beyaz serigrafi yazılarla bir devre kartı gibi görünür. Developer portfolio, mühendis CV sitesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE  kendinden emin, teknik, ölçülü; işe alım yapan yazılım/donanım ekiplerine
+   IDEA   bir devre kartı: koyu lehim maskesi, bakır izler, beyaz serigrafi etiketleri
+   PICTURE firmware mimarisinin PCB olarak çizimi: MCU çekirdeği ve modüllere giden izlerde akan sinyal
+   COLOUR PCB yeşili zemin, bakır vurgu, beyaz serigrafi; açık temada kağıt beyazı ve koyu yeşil mürekkep
+   TYPE   IBM Plex Sans 700 + Plex Sans; kod parçaları Plex Mono
+   LAYOUT başlık üstte, PCB çizimi altında tam genişlik; telefonda başlık, çizim, butonlar */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f3,#0b2a1f);--bg2:light-dark(#e9eee6,#0f3527);--ink:light-dark(#0e2219,#eef3ee);--mute:light-dark(#4b5e55,#a9bdb2);--cu:light-dark(#a85a16,#e0a15a);--line:light-dark(#c9d4cb,#1f4a3a);--card:light-dark(#ffffff,#123d2d);--mask:#0b2a1f;--silk:#eef3ee}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-size:19px}
+p{margin:0 0 12px}
+a{color:inherit}
+img{max-width:100%;display:block}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute);max-width:68ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{font-weight:700;text-decoration:none;margin-right:auto}
+.brand span{color:var(--cu)}
+.links{display:flex;gap:18px;overflow-x:auto;font-size:15px}
+.links a{flex:none;text-decoration:none;color:var(--mute);white-space:nowrap;padding:6px 0}
+.links a:hover{color:var(--ink)}
+@media(max-width:600px){.nav .wrap{gap:6px}.links{width:100%;gap:16px}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#top">Onur Gönüllü<span>.</span></a>
+  <div class="links">
+    <a href="#deneyim">Deneyim</a><a href="#mimari">Firmware</a><a href="#projeler">Projeler</a><a href="#lab">Laboratuvar</a><a href="#github">GitHub</a><a href="#ip">Patent ve yayın</a><a href="#stack">Teknolojiler</a><a href="#iletisim">İletişim</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{background:var(--mask);color:var(--silk);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
+.ava{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #e0a15a}
+.hero h1{font-size:clamp(34px,5vw,54px)}
+.hero .role{font-size:clamp(17px,2vw,20px);color:#cfe0d6;margin-top:10px;max-width:62ch}
+.cta{display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid #e0a15a;white-space:nowrap}
+.btn.solid{background:#e0a15a;color:#0b2a1f}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid #e0a15a;outline-offset:2px}
+.board{position:relative;height:clamp(300px,36vw,430px);margin-top:36px}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.board svg text{font-family:"IBM Plex Mono",monospace;fill:#eef3ee}
+.pulse{animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-60}}
+@media(max-width:760px){.hero .top{grid-template-columns:auto minmax(0,1fr)}.cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.ava{width:76px;height:76px}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <img class="ava" src="img/p1.jpg" alt="Onur Gönüllü">
+    <div>
+      <h1>Onur Gönüllü</h1>
+      <p class="role">Gömülü yazılım ve güç elektroniği mühendisi. STM32 ve PSoC üzerinde C/C++ ile seri üretime giden indüksiyon ocağı firmware'leri yazdım; kartlarını da kendim tasarladım. Şu an İÜC'de doktora yapıyorum ve yeni pozisyonlara açığım.</p>
+    </div>
+    <div class="cta">
+      <a class="btn solid" href="https://github.com/OnurGnllu">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/onurgonullu/">LinkedIn</a>
+    </div>
+  </div>
+  <div class="board" aria-label="Firmware mimarisinin devre kartı olarak çizimi"><svg id="pcb"></svg></div>
+</div></header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.stat{background:var(--card);padding:20px 22px}
+.stat b{display:block;font-size:clamp(28px,3.4vw,38px);line-height:1.1;color:var(--cu)}
+.stat span{color:var(--mute);font-size:15px}
+</style>
+<section class="band"><div class="wrap stats">
+  <div class="stat"><b>300+</b><span>Tasarladığım ev tipi ocaktan seri üretilen adet</span></div>
+  <div class="stat"><b>4+ yıl</b><span>Endüstriyel Ar-Ge, firmware ve donanım</span></div>
+  <div class="stat"><b>5 patent</b><span>2 tescilli, 3 PCT/TR başvurusu; ikisi doğrudan algoritma</span></div>
+  <div class="stat"><b>4 yayın</b><span>2'si IJCTA (Q3), 7 hakemlik</span></div>
+    <div class="stat"><b>10 repo</b><span>C, C++, C#, Java, Python, VHDL; hepsinde README</span></div>
+</div></section>
+
+<style>
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.co b{display:block;font-size:20px}.co span{color:var(--mute);font-size:15px}
+.roles{border-left:2px solid var(--line);padding-left:22px;display:grid;gap:22px}
+.role{position:relative}
+.role::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cu)}
+.role h3{font-size:18px}
+.role .d{font-size:14px;color:var(--mute);white-space:nowrap}
+.role ul{margin:8px 0 0;padding-left:18px;font-size:15.5px}
+.role li{margin:4px 0}
+@media(max-width:820px){.exp{grid-template-columns:1fr}}
+</style>
+<section class="band" id="deneyim"><div class="wrap exp">
+  <div class="co">
+    <h2>Deneyim</h2>
+    <b>Mamur Teknoloji Sistemleri A.Ş.</b>
+    <span>İstanbul · 10/2022 – 11/2026</span>
+    <p style="margin-top:12px;color:var(--mute)">Dört yılda aday mühendislikten uzman mühendisliğe: indüksiyon ocaklarının elektroniği, firmware'i ve sertifikasyonu.</p>
+  </div>
+  <div class="roles">
+    <div class="role"><h3>Uzman AR-GE Elektrik-Elektronik Mühendisi</h3><span class="d">01/2026 – 11/2026</span>
+      <ul><li>Seri üretim indüksiyon ocaklarında donanım, C/C++ firmware, güvenlik doğrulaması ve teknik dokümantasyonu yürüttüm; tasarladığım ev tipi model 300'den fazla adetle seri üretime girdi.</li>
+      <li>İki farklı evirici topolojisini teorik olarak analiz edip LTspice, PSIM, PSpice ve prototip testleriyle doğruladım; IGBT gate-drive devrelerini SOA, verim ve güvenilirliğe göre optimize ettim.</li>
+      <li>Sıcaklığa bağlı fan kontrolü ve sabit NTC tanıma algoritmalarını geliştirdim; ikisi de patent başvurusuna dönüştü.</li>
+      <li>EMC/EMI filtre, PCB yerleşimi ve topraklama iyileştirmeleriyle tasarımların EFT/Burst ve Surge bağışıklık testlerini geçmesini sağladım; arızalarda kök neden analizi yapıp revizyonları uyguladım.</li></ul></div>
+    <div class="role"><h3>AR-GE Elektrik-Elektronik Mühendisi</h3><span class="d">03/2023 – 01/2026</span>
+      <ul><li>STM32 ve Cypress PSoC üzerinde C/C++ ile firmware ve kullanıcı arayüzü geliştirdim; ocak ve arayüz kartları arasında UART, RS232, SPI ve I2C haberleşmesi kurdum.</li>
+      <li>Altium'da çok katmanlı PCB, DC-DC dönüştürücü, 10–15 W flyback SMPS, EMC filtre ve sargılı eleman tasarladım; prototip, test ve revizyon süreçlerini yönettim.</li>
+      <li>EN 55014-1/-2 kapsamında akredite laboratuvarda EMC/EMI sertifikasyon testlerini yürüttüm.</li></ul></div>
+    <div class="role"><h3>AR-GE Aday Mühendisi</h3><span class="d">10/2022 – 03/2023</span>
+      <ul><li>BLDC motor sürücü devreleri üzerine Ar-Ge; güç elektroniği prototip üretimi, testleri ve dokümantasyonu; yüksek frekanslı sargılı eleman tasarımı.</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.arch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}
+.layers{display:grid;gap:8px}
+.layer{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.layer b{font-size:15px}
+.layer div{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:13px;padding:3px 8px;border-radius:5px;background:var(--bg2);white-space:nowrap}
+.layer.hot{border-color:var(--cu)}
+.layer.hot b{color:var(--cu)}
+pre{background:var(--mask);color:#dfe9e3;border-radius:10px;padding:16px 18px;margin:16px 0 0;font:13.5px/1.6 "IBM Plex Mono",monospace;overflow-x:auto}
+pre .c{color:#8fb3a1}pre .k{color:#e0a15a}
+@media(max-width:820px){.arch{grid-template-columns:1fr}}
+@media(max-width:480px){.layer{grid-template-columns:1fr;gap:8px}}
+</style>
+<section class="band" id="mimari" style="background:var(--bg2)"><div class="wrap arch">
+  <div>
+    <h2>Donanımı tanıyan firmware</h2>
+    <p class="lead">Bir indüksiyon ocağında yazılım hatası yanlış bir sayı değil, yanan bir IGBT demek. Bu yüzden kodu katmanlara ayırıp her katmanı kendi kartı üzerinde osiloskop, güç analizörü ve termal kamerayla doğruluyorum.</p>
+    <p>Yandaki yığın, seri üretime giden 3,6 kW platformdan çift faz 7,2 kW prototipe kadar kullandığım ortak yapı. Koruma katmanı ve kullanıcı arayüzü protokolü, patent başvurularına konu olan algoritmaları taşıyor.</p>
+    <pre><span class="c">// Kullanıcı arayüzü ↔ ana kart: her hata koduna tek bir güvenli tepki</span>
+<span class="k">switch</span> (err_code) {
+  <span class="k">case</span> E_NTC_OPEN:  <span class="k">case</span> E_OVERHEAT:
+    hob_stop();   <span class="c">// gücü kes, fanı sürdür</span>
+    <span class="k">break</span>;
+  <span class="k">case</span> E_NO_POT:  <span class="k">case</span> E_VOLT_DIP:
+    hob_hold();   <span class="c">// beklet, koşul düzelince devam</span>
+    <span class="k">break</span>;
+}</pre>
+    <p class="mono" style="color:var(--mute);margin-top:8px">Temsilî örnek; ticari kaynak kod paylaşılamaz.</p>
+  </div>
+  <div class="layers">
+    <div class="layer"><b>Uygulama</b><div><span class="tag">durum makinesi (FSM)</span><span class="tag">çalışma modu seçimi</span><span class="tag">güç seviyeleri</span><span class="tag">tencere algılama</span></div></div>
+    <div class="layer"><b>Haberleşme ve UI</b><div><span class="tag">UART protokolü</span><span class="tag">hata kodları E0–E6</span><span class="tag">stop / hold</span><span class="tag">PSoC4 arayüz</span></div></div>
+    <div class="layer hot"><b>Koruma</b><div><span class="tag">NTC tanıma</span><span class="tag">fan algoritması</span><span class="tag">aşırı sıcaklık</span><span class="tag">watchdog (WDT)</span><span class="tag">Surge/Burst</span></div></div>
+    <div class="layer"><b>Kontrol</b><div><span class="tag">kapalı çevrim güç</span><span class="tag">ZVS/ZCS</span><span class="tag">frekans/duty ayarı</span></div></div>
+    <div class="layer hot"><b>STM32 çevre birimleri</b><div><span class="tag">TIMER</span><span class="tag">yüksek frekans PWM</span><span class="tag">ADC/DAC senkron</span><span class="tag">kesmeler (ISR)</span><span class="tag">UART</span><span class="tag">RS232</span><span class="tag">SPI</span><span class="tag">I2C</span></div></div>
+    <div class="layer"><b>Donanım</b><div><span class="tag">STM32</span><span class="tag">Cypress PSoC</span><span class="tag">IGBT gate-drive</span><span class="tag">Altium PCB</span></div></div>
+  </div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:28px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gw{position:relative}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start;position:relative}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#fff;display:block}
+.gal figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);font-size:13px;background:rgba(11,42,31,.82);color:#eef3ee;padding:3px 8px;border-radius:5px}
+.gal:focus-visible{outline:3px solid var(--cu);outline-offset:-3px}
+.gb{position:absolute;top:calc(50% - 22px);width:36px;height:44px;border:0;border-radius:6px;background:rgba(11,42,31,.75);color:#fff;font-size:24px;cursor:pointer}
+.gb:hover{background:#0b2a1f}.gb:focus-visible{outline:3px solid #e0a15a}
+.gp{left:6px}.gn{right:6px}
+.gc{position:absolute;top:8px;right:8px;font-size:13px;background:rgba(11,42,31,.82);color:#eef3ee;padding:2px 8px;border-radius:5px}
+.proj .in{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.st{font-size:13px;font-weight:600;padding:2px 9px;border-radius:20px;border:1px solid var(--cu);color:var(--cu);white-space:nowrap}
+.proj p{font-size:15.5px;color:var(--mute);margin:0}
+.proj ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.proj li{margin:3px 0}
+.proj .tools{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<section class="band" id="projeler"><div class="wrap">
+  <h2>Endüstriyel projeler</h2>
+  <p class="lead">Her projede hem kartı hem üzerindeki C/C++ yazılımı geliştirdim. Kartlarda yazılım tarafında ne yaptığımı ayrıca belirttim.</p>
+  <div class="grid" id="pgrid"></div>
+</div></section>
+
+<style>
+.labg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.labg figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.labg img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.labg figcaption{padding:8px 12px;font-size:14px;color:var(--mute)}
+.eq{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.eq .tag{background:var(--card);border:1px solid var(--line)}
+@media(max-width:700px){.labg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="lab" style="background:var(--bg2)"><div class="wrap">
+  <h2>Laboratuvar</h2>
+  <p class="lead">Tasarımı ölçmeden bitmiş saymam: ZVS/ZCS dalga şekillerini akım ve diferansiyel problu osiloskopla, verimi güç analizörüyle, IGBT, bobin ve trafo streslerini termal kamerayla, emisyonu LISN ve EMI alıcısıyla ölçtüm. Rezonans bobinlerini ve trafoları laboratuvarda sarıp endüktans ve kuplaj testlerini yaptım.</p>
+  <div class="labg">
+    <figure><img loading="lazy" src="img/p34.jpg" alt="EMC ölçüm düzeneği"><figcaption>EMC ve ölçüm düzeneği</figcaption></figure>
+    <figure><img loading="lazy" src="img/p35.jpg" alt="Güç ve ölçüm laboratuvarı"><figcaption>Güç ve ölçüm laboratuvarı</figcaption></figure>
+    <figure><img loading="lazy" src="img/p36.jpg" alt="İndüksiyon bobini"><figcaption>İndüksiyon bobini</figcaption></figure>
+    <figure><img loading="lazy" src="img/p37.jpg" alt="LCR metre ile bobin endüktansı ölçümü"><figcaption>LCR metre ile bobin endüktansı ölçümü</figcaption></figure>
+    <figure><img loading="lazy" src="img/p38.jpg" alt="Programlanabilir kaynaklar ve elektronik yük"><figcaption>Programlanabilir kaynak ve elektronik yük</figcaption></figure>
+    <figure><img loading="lazy" src="img/p39.jpg" alt="Multimetre ile ölçüm"><figcaption>Multimetre ile ölçüm</figcaption></figure>
+  </div>
+  <div class="eq"><span class="tag">Dijital osiloskop + akım/diferansiyel prob</span><span class="tag">Güç analizörü</span><span class="tag">Termal kamera</span><span class="tag">Spektrum analizör</span><span class="tag">LISN / EMI alıcı</span><span class="tag">LCR metre</span><span class="tag">AC–DC güç kaynakları</span><span class="tag">Elektronik yük / yük bankası</span><span class="tag">Sinyal üreteci</span><span class="tag">Multimetre</span></div>
+</div></section>
+
+<style>
+.gh{background:var(--mask);color:var(--silk)}
+.gh .lead{color:#b9cdc2}
+.ghtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.tl{display:grid;gap:6px;font-size:14px}
+.tl .row{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:center}
+.tl .bar{display:flex;flex-wrap:wrap;gap:4px}
+.tl .chip{padding:3px 8px;border-radius:5px;font-family:"IBM Plex Mono",monospace;font-size:13px;color:#0b2a1f;white-space:nowrap}
+.repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:32px}
+.repo{border:1px solid #2a5a47;border-radius:10px;padding:16px 18px;background:#0f3527;display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.repo:hover{border-color:#e0a15a}
+.repo h3{font-size:16.5px;font-family:"IBM Plex Mono",monospace;font-weight:500;overflow-wrap:anywhere}
+.repo p{font-size:15px;color:#c3d5cb;margin:0}
+.repo .lng{display:flex;gap:10px;font-size:13px;color:#a9bdb2;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:32px}
+.feat div{border-top:2px solid #e0a15a;padding-top:10px}
+.feat b{display:block;font-size:17px}
+.feat span{font-size:14.5px;color:#b9cdc2}
+.grp{margin-top:36px;font-size:15px;color:#e0a15a;font-weight:600}
+@media(max-width:820px){.ghtop{grid-template-columns:1fr}}
+</style>
+<section class="band gh" id="github"><div class="wrap">
+  <div class="ghtop">
+    <div>
+      <h2>GitHub'da açık çalışmalar</h2>
+      <p class="lead">Kart tasarımından buluta tek zincir: Altium'da çizdiğim kartlar, üzerlerinde çalışan STM32, PIC ve AVR firmware'leri, onlarla konuşan C# ve Python araçları, verinin aktığı MQTT ve InfluxDB. Endüstriyel kodu paylaşamadığım için bu repolar kişisel projelerimin ve öğrenme yolculuğumun izi.</p>
+      <a class="btn solid" href="https://github.com/OnurGnllu" style="margin-top:8px">github.com/OnurGnllu</a>
+    </div>
+    <div>
+      <p class="mono" style="color:#a9bdb2;margin-bottom:10px">Repoların oluşturulma yılına göre diller</p>
+      <div class="tl" id="tl"></div>
+    </div>
+  </div>
+  <div class="feat">
+    <div><b>16 bitlik ALU</b><span>VHDL'de 13 modül, 14 işlem, Carry/Zero bayrakları</span></div>
+    <div><b>Kart + firmware</b><span>BLDC sürücü ve shift register kartlarının hem PCB'si hem kodu</span></div>
+    <div><b>El takibi modülü</b><span>Yeniden kullanılabilir sınıf, üzerine 7 uygulama</span></div>
+    <div><b>Seri port + MQTT</b><span>Kartla PC'yi, PC'yi buluta bağlayan C# aracı</span></div>
+  </div>
+  <div id="repos"></div>
+</div></section>
+
+<style>
+.ip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:600;color:var(--mute);font-size:14px;border-bottom:2px solid var(--ink);padding:8px 8px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 8px 10px 0;vertical-align:top}
+td.n{white-space:nowrap;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--mute)}
+.sw{color:var(--cu);font-weight:600;font-size:13px;white-space:nowrap}
+.pubs{display:grid;gap:14px}
+.pub{border-left:3px solid var(--cu);padding:2px 0 2px 14px}
+.pub b{display:block;font-size:16px;line-height:1.35}
+.pub span{font-size:14px;color:var(--mute)}
+.pub p{font-size:15px;margin:4px 0 0}
+@media(max-width:900px){.ip{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+</style>
+<section class="band" id="ip"><div class="wrap ip">
+  <div>
+    <h2>Patentler</h2>
+    <p class="lead">5 patent çalışması: 2'si tescilli, 3'ü PCT/TR sürecinde. Turuncu işaretliler doğrudan gömülü yazılım algoritmaları.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Konu</th><th>Başvuru</th><th>Tarih</th><th>Durum</th></tr></thead>
+      <tbody id="pat"></tbody>
+    </table></div>
+  </div>
+  <div>
+    <h2>Yayınlar</h2>
+    <div class="pubs" id="pubs"></div>
+    <p style="margin-top:18px;font-size:15px;color:var(--mute)"><b style="color:var(--ink)">Hakemlik:</b> International Journal of Circuit Theory and Applications (Q3), 6 makale · IEEE Transactions on Industrial Electronics (Q1), 1 makale</p>
+  </div>
+</div></section>
+
+<style>
+.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:24px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.sk h3{font-size:16px;margin-bottom:10px}
+.sk div{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<section class="band" id="stack" style="background:var(--bg2)"><div class="wrap">
+  <h2>Teknolojiler</h2>
+  <div class="stk" id="stk"></div>
+</div></section>
+
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ed b{font-size:16px}.ed span{color:var(--mute);font-size:15px}.ed i{font-style:normal;font-size:14px;color:var(--mute);white-space:nowrap;grid-row:1;grid-column:2}
+.certs{columns:2 240px;column-gap:28px;font-size:15px;padding:0;margin:0;list-style:none}
+.certs li{break-inside:avoid;padding:6px 0;border-bottom:1px solid var(--line)}
+.certs small{display:block;color:var(--mute);font-size:13px}
+@media(max-width:820px){.edu{grid-template-columns:1fr}}
+</style>
+<section class="band"><div class="wrap edu">
+  <div>
+    <h2>Eğitim</h2>
+    <div class="ed"><b>Doktora, Elektrik ve Elektronik Müh.</b><i>2026 – devam</i><span>İstanbul Üniversitesi – Cerrahpaşa</span></div>
+    <div class="ed"><b>Tezli Yüksek Lisans · AGNO 3.93/4</b><i>2023 – 2026</i><span>İstanbul Üniversitesi – Cerrahpaşa · Tez: kısmi rezonanslı indüksiyon ocakları için gelişmiş tasarım yöntemi</span></div>
+    <div class="ed"><b>Lisans, Elektrik-Elektronik Müh. · AGNO 3.81/4</b><i>2017 – 2022</i><span>İstanbul Esenyurt Üniversitesi (%30 İngilizce) · Tez: yeni nesil tek anahtarlı kısmi rezonanslı geliştirilebilir indüksiyon ocak sistemi · TÜBİTAK 2209-B proje yürütücüsü</span></div>
+    <h3 style="margin-top:28px">Diller</h3>
+    <p style="color:var(--mute);font-size:15px;margin-top:8px">Türkçe: ana dil · İngilizce: B2</p>
+    <h3 style="margin-top:22px">Referanslar</h3>
+    <p style="color:var(--mute);font-size:15px;margin-top:8px">Prof. Dr. Fırat Kaçar, İÜC Elektrik-Elektronik Müh. Bölüm Başkanı · Doç. Dr. Metin Öztürk, Mamur Teknoloji Elektronik Ar-Ge Müdürü · Dr. Fatih Züngör, Mamur Teknoloji Elektronik Ar-Ge Takım Lideri · Ömer Yanık, Mamur Teknoloji Mekanik Ar-Ge Müdürü. İletişim bilgileri talep üzerine paylaşılır.</p>
+  </div>
+  <div>
+    <h2>Sertifikalar</h2>
+    <ul class="certs" id="certs"></ul>
+  </div>
+</div></section>
+
+<style>
+.foot{background:var(--mask);color:var(--silk)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.foot p{color:#b9cdc2;margin:8px 0 0}
+.foot .cta{flex-direction:row;flex-wrap:wrap}
+@media(max-width:700px){.foot .wrap{grid-template-columns:1fr}}
+</style>
+<footer class="band foot" id="iletisim"><div class="wrap">
+  <div>
+    <h2>Birlikte bir kart ve firmware'i yazalım</h2>
+    <p>Gömülü yazılım, güç elektroniği ve Ar-Ge pozisyonlarına açığım. E-posta: <span class="mono" style="color:#eef3ee">onurgnllu@gmail.com</span></p>
+  </div>
+  <div class="cta">
+    <a class="btn solid" href="mailto:onurgnllu@gmail.com">E-posta gönder</a>
+    <a class="btn" href="https://www.linkedin.com/in/onurgonullu/">LinkedIn</a>
+    <a class="btn" href="https://github.com/OnurGnllu">GitHub</a>
+  </div>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* PCB hero */
+const svg=document.getElementById('pcb');
+const mods=[["TIMER","zamanlama"],["PWM","IGBT sürüş"],["ADC/DAC","senkron ölçüm"],["FSM","state machine"],["UART","UI protokolü"],["SPI · I2C","çevre birimleri"],["WDT","watchdog"],["PID","kapalı çevrim"]];
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const narrow=W<560,cx=W/2,cy=H/2,cw=narrow?120:170,ch=narrow?96:130;
+  let o=`<defs><pattern id="via" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1.4" fill="#1f5a44"/></pattern></defs><rect width="${W}" height="${H}" rx="14" fill="#0f3a2a"/><rect width="${W}" height="${H}" rx="14" fill="url(#via)"/>`;
+  const pads=mods.map((m,i)=>{const left=i<4,row=i%4;const x=left?(narrow?10:W*.06):W-(narrow?10:W*.06)-(narrow?96:150);const y=H*.08+row*(H*.72/3)-(narrow?18:22)+22;return{x,y,w:narrow?96:150,h:narrow?40:46,m,left}});
+  pads.forEach((p,i)=>{
+    const sx=p.left?p.x+p.w:p.x,sy=p.y+p.h/2,ex=p.left?cx-cw/2:cx+cw/2,ey=cy-ch/2+16+(i%4)*((ch-32)/3),mx=(sx+ex)/2;
+    const d=`M${sx} ${sy} H${mx} L${mx+(p.left?1:-1)*Math.min(20,Math.abs(ey-sy))} ${ey} H${ex}`;
+    o+=`<path d="${d}" fill="none" stroke="#b87333" stroke-width="5" stroke-linecap="round" opacity=".85"/><path class="pulse" d="${d}" fill="none" stroke="#ffd29a" stroke-width="2" stroke-dasharray="8 52" style="animation-delay:${-i*.4}s"/>`;
+  });
+  pads.forEach(p=>{o+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="6" fill="#0b2a1f" stroke="#eef3ee" stroke-width="1.2"/><text x="${p.x+p.w/2}" y="${p.y+(narrow?25:20)}" text-anchor="middle" font-size="${narrow?13:15}" font-weight="500">${p.m[0]}</text>${narrow?'':`<text x="${p.x+p.w/2}" y="${p.y+37}" text-anchor="middle" font-size="12" opacity=".7">${p.m[1]}</text>`}`});
+  o+=`<rect x="${cx-cw/2+5}" y="${cy-ch/2+6}" width="${cw}" height="${ch}" rx="8" fill="#061a12"/><rect x="${cx-cw/2}" y="${cy-ch/2}" width="${cw}" height="${ch}" rx="8" fill="#16241e" stroke="#e0a15a" stroke-width="1.5"/>`;
+  const pins=narrow?6:9;for(let k=0;k<pins;k++){const px=cx-cw/2+14+k*((cw-28)/(pins-1));o+=`<rect x="${px-3}" y="${cy-ch/2-9}" width="6" height="9" fill="#c9c9c9"/><rect x="${px-3}" y="${cy+ch/2}" width="6" height="9" fill="#c9c9c9"/>`}
+  o+=`<circle cx="${cx-cw/2+14}" cy="${cy-ch/2+14}" r="4" fill="#3a4a42"/><text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="${narrow?17:22}" font-weight="500">STM32</text><text x="${cx}" y="${cy+20}" text-anchor="middle" font-size="${narrow?11:13}" opacity=".7">C/C++ firmware</text>`;
+  if(!narrow)o+=`<text x="${W-18}" y="${H-16}" text-anchor="end" font-size="12" opacity=".55">REV 3.6 kW · EN 55014-1/-2</text><text x="18" y="${H-16}" font-size="12" opacity=".55">U1 · ONUR.G</text>`;
+  svg.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+/* projects */
+const P=[
+ [[["p4","EMC test düzeneği"],["p2","Güç katı blok şeması"],["p3","EMC ölçüm raporundan sayfa"]],"Ev tipi ekonomik indüksiyon ocak","Seri üretim · 300+ adet","Tek faz · 60 cm · 3600 W",["300'den fazla adetle seri üretime giren ürünün donanımını ve C/C++ firmware mimarisini kurdum; maliyet, verim ve kararlılığı birlikte gözettim","EMC filtre, PCB yerleşimi ve topraklamayla akredite laboratuvarda EN 55014-1/-2 testleri; Surge, Burst ve standby gereksinimleri","Kök neden analizi ve seri üretime aktarım"],["STM32","Keil","Altium","PSIM"]],
+ [[["p5","Çok fazlı modüler blok yapısı"],["p6","Kart blokları ve izolasyon yapısı"],["p7","Modüler kart bağlantı şeması"]],"Domino indüksiyon ocak","Prototip","3,6–7,2 kW · 30/60/90 cm · tek, çift, üç faz",["Anakartı düşük güç/filtre bloğu ve evirici kartı olarak iki modüle ayırdım; 30, 60 ve 90 cm ocaklar ortak donanımı kullanıyor","Tek, çift ya da üç fazlı beslemeye uyarlanan yapı; modüler katmanlarda STM32 kontrol yazılımı","EMC ve güvenlik uyumluluğu, patent başvurusu"],["STM32","Keil","Altium","LTspice"]],
+ [[["p9","3B PCB görünümü"],["p8","PCB yerleşimi (Altium)"],["p10","Yarım köprü LTspice şeması"],["p11","Prototip test ortamı"],["p12","Dalga şekli ölçümü"]],"Half-bridge topolojili indüksiyon ocak","Prototip","Yarım köprü seri rezonans",["Ürün portföyünü yarım köprü seri rezonans topolojisine genişletmek için sistemi baştan kurguladım","IGBT gate-drive katını SOA, verim ve kararlılığa göre tasarladım; kontrol, koruma ve haberleşmeyi C/C++ ile yazdım","Hesap yöntemi 2026'da IJCTA'da yayımlandı"],["STM32","Altium","PSpice"]],
+ [[["p14","Tasarlanan kartın 3B görünümü"],["p13","3B PCB görünümü"],["p15","Dalga şekli analizi"],["p16","Dalga şekli analizi"]],"Kısmi rezonanslı ocaklar için gelişmiş tasarım yöntemi","Yüksek lisans tezi","Tek anahtarlı yarı rezonanslı evirici",["Problem: klasik tek anahtarlı topolojilerde dar yumuşak anahtarlama aralığı ve yük değişimine hassasiyet","Rezonans kapasitörü ve bobin parametrelerinin kararlılık, verim ve güvenli çalışma bölgesine etkisini modelledim; kapalı çevrim güç kontrolü kurdum","PSIM, LTspice, PSpice ve prototip ölçümleriyle doğrulama; IJCTA'da yayımlandı"],["STM32","PSIM","MATLAB"]],
+ [[["p19","PCB yerleşimi (Altium)"],["p18","Prototip test düzeneği"],["p20","Prototip kartlar"]],"TÜBİTAK 2209-B: geliştirilebilir kısmi rezonanslı ocak","Proje yürütücüsü","Tek faz · 1800 W · 2021",["STM32F100 tabanlı kontrol ve yüksek frekanslı ZVC anahtarlama; hedef verim %87–91","Sıcaklık sensörü ve fan kontrollü koruma, düşük akustik gürültü","Haberleşme altyapısıyla akıllı ev, IoT ve mobil uygulama entegrasyonuna açık mimari"],["STM32F100","Altium"]],
+ [[["p21","Sabit ve esnek pişirme alanı karşılaştırması (temsilî)"],["p22","Prototip test düzeneği"]],"Çok bobinli indüksiyon ocak","TÜBİTAK destekli Ar-Ge","Esnek pişirme alanı",["Sabit çaplı bobin yerine çoklu bobinle daha geniş alanda ısıtan esnek sistem","Mevcut firmware'i geliştirerek bobin, güç ve kontrol katmanlarını senkron çalıştırdım; koruma ve hata yönetimini güçlendirdim","Sıcaklık, yük ve kararlılık performansını prototipte doğruladım"],["STM32","C/C++","PSIM"]],
+ [[["p36","İndüksiyon bobini"]],"Genişletilmiş tencere uyumlu indüksiyon ocak","Patent konusu","Alüminyum dahil tencere uyumu",["Ferromanyetik tencerelerin yanında alüminyum tencereleri de ısıtmak için alüminyumun elektriksel ve manyetik özelliklerine uygun kontrol ve güç yaklaşımı","Firmware iyileştirmesi sonrası sistem doğrulaması; PCT başvurusu 2025"],["C/C++","STM32"]],
+ [[["p23","Ana kart ve arayüz haberleşme mimarisi"]],"İndüksiyon ve vitroseramik için ortak kullanıcı arayüzü","Yazılım","PSoC4 · PSoC Creator",["Tek arayüz yazılımı, ana kartla UART üzerinden konuşup ocak tipini kendisi belirliyor","Her hata koduna stop ya da hold komutu: öngörülebilir, güvenli davranış","Ürün gruplarında ayrı yazılım ihtiyacını kaldırdı"],["PSoC4","C","UART"]],
+ [[["p26","3B PCB görünümü"],["p24","LTspice simülasyon şeması"],["p25","Prototip transformatör"],["p27","Osiloskop ölçümü"]],"Flyback SMPS","Bağımsız tasarım","10 W (10–15 W sınıfı) · izolasyonlu",["Sarım oranı, anahtarlama frekansı ve eleman değerlerini Excel ve PI-Designer ile hesapladım","Yüksek frekanslı trafonun manyetik hesabını yapıp laboratuvarda sardım; DFM odaklı Altium PCB","PSIM, LTspice, PSpice simülasyonu, prototip ölçümleri ve revizyon"],["Altium","PI-Designer","LTspice"]],
+ [[["p30","3B PCB görünümü"],["p31","3B PCB görünümü"],["p28","Devre şeması"],["p29","Devre şeması"],["p32","Prototip kart"],["p33","Test ortamı (DC güç kaynağı)"]],"Buck ve boost dönüştürücüler","Bağımsız tasarım","İzolasyonsuz DC-DC",["Bobin, kapasitör ve aktif eleman boyutlandırmasını Excel hesapları ve simülasyonla yaptım","Anahtarlama gürültüsünü, çevrim alanını ve EMI davranışını gözeten PCB yerleşimi; prototip üretimi","Farklı giriş/çıkış ve yük koşullarında regülasyon, verim ve termal ölçümler"],["Altium","PSIM","Excel"]]
+];
+document.getElementById('pgrid').innerHTML=P.map((p,k)=>`<article class="proj"><div class="gw"><div class="gal" id="g${k}" tabindex="0" aria-label="${esc(p[1])} görselleri">${p[0].map(g=>`<figure><img loading="lazy" src="img/${g[0]}.jpg" alt="${esc(g[1])}"><figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div>${p[0].length>1?`<button class="gb gp" data-g="${k}" data-d="-1" aria-label="Önceki görsel">‹</button><button class="gb gn" data-g="${k}" data-d="1" aria-label="Sonraki görsel">›</button><span class="gc">${p[0].length} görsel</span>`:''}</div><div class="in"><div class="meta"><span class="st">${esc(p[2])}</span></div><h3>${esc(p[1])}</h3><p>${esc(p[3])}</p><ul>${p[4].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="tools">${p[5].map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div></article>`).join('');
+const slide=(g,d)=>{const el=document.getElementById('g'+g);if(el)el.scrollBy({left:d*el.clientWidth,behavior:'smooth'})};
+document.addEventListener('click',e=>{const b=e.target.closest('.gb');if(b)slide(b.dataset.g,+b.dataset.d)});
+document.addEventListener('keydown',e=>{const el=document.activeElement;if(el&&el.classList.contains('gal')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();slide(el.id.slice(1),e.key==='ArrowRight'?1:-1)}});
+
+/* github */
+const LC={"C":"#a8b9cc","C++":"#f34b7d","C#":"#7fd36b","Java":"#e0a15a","Python":"#6fa8dc","VHDL":"#c9a2f0","Altium":"#e8d36a","Qt":"#41cd52","Android":"#3ddc84"};
+const R=[
+ ["Gömülü sistemler ve donanım",[
+  ["embedded-systems","STM32 (HAL, TIM/PWM, ADC kesmesi, LCD), PIC16F, AVR register programlama ve ESP8266: motor kontrolü, servo, BLDC sürücü, Wi-Fi web sunucusu, MQTT ve ThingSpeak.",["C","C++"],2022],
+  ["pcb-designs","Altium kartları: STM32F100R8 geliştirme kartı, buck ve boost dönüştürücü (Excel hesabı, PSIM simülasyonu), ATmega328 BLDC sürücü, STM32 ADC kartı. Kartların firmware'i embedded-systems'te.",["Altium"],2022],
+  ["fpga-vhdl-quartus-designs","Cyclone IV için VHDL: 13 alt modülden oluşan, 14 işlemli 16 bitlik ALU (Carry ve Zero bayrakları), yarım/tam toplayıcı, mantık kapıları.",["VHDL"],2024]]],
+ ["Masaüstü, mobil ve IoT",[
+  ["python-vision-iot","MediaPipe el takibi modülü ve üzerine sanal fare, hesap makinesi, ses kontrolü, oyunlar; yüz tanımalı yoklama ve MQTT ile kapı kontrolü; PyQt5 arayüzler.",["Python"],2022],
+  ["csharp-desktop-tools","Kartları test etmek için C# WinForms seri port terminali ve M2Mqtt tabanlı MQTT istemcisi; beslenme hesaplayıcı.",["C#"],2023],
+  ["android-iot-database-apps","Android'den JDBC ile MySQL'e erişim ve MQTT IoT istemcisi.",["Java","Android"],2022],
+  ["influxdb-tick-stack","MQTT'den gelen sensör verisini Telegraf yapılandırması ve Python ile InfluxDB zaman serisi veritabanına yazma.",["Python"],2022],
+  ["qt-gui-trainings","Qt Widgets ile C++ arayüzler: sinyal-slot, QComboBox, QTextEdit.",["C++","Qt"],2022]]],
+ ["Yazılım temelleri",[
+  ["java-developer-camp","Spring Boot, JPA, PostgreSQL ve Swagger ile katmanlı HRMS backend'i; arayüz, kalıtım ve adapter deseni ödevleri. 8 yıldız.",["Java"],2021],
+  ["cpp-fundamentals","C++ temellerinden kapsülleme ve kendi kütüphanesini yazmaya kadar sıralı 11 konu.",["C++"],2022]]]
+];
+document.getElementById('repos').innerHTML=R.map(g=>`<div class="grp">${esc(g[0])}</div><div class="repos" style="margin-top:12px">${g[1].map(r=>`<a class="repo" href="https://github.com/OnurGnllu/${encodeURIComponent(r[0])}"><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p><div class="lng">${r[2].map(l=>`<span><i class="dot" style="background:${LC[l]}"></i>${esc(l)}</span>`).join('')}<span>${r[3]}</span></div></a>`).join('')}</div>`).join('');
+const years={};R.forEach(g=>g[1].forEach(r=>{(years[r[3]]=years[r[3]]||[]).push(...r[2])}));
+document.getElementById('tl').innerHTML=Object.keys(years).sort().map(y=>`<div class="row"><span class="mono">${y}</span><div class="bar">${[...new Set(years[y])].map(l=>`<span class="chip" style="background:${LC[l]}">${esc(l)}</span>`).join('')}</div></div>`).join('');
+
+/* patents, pubs */
+const PT=[["İndüksiyonlu ocak için dönüştürücü devresi","PCT/TR2024/050209","03/2024","Tescilli",0],["İndüksiyon ocaklarda güvenlik devresi","PCT/TR2024/050082","02/2024","Tescilli",0],["Genişletilmiş tencere tipine uyumlu indüksiyon ocak","PCT/TR2025/051948","12/2025","Başvuru",0],["Değişen sıcaklıklar için fan algoritması","PCT/TR2025/051331","2025","Başvuru",1],["İndüksiyon ocaklarda sabit NTC tanıma algoritması","PCT/TR2025/051175","09/2025","Başvuru",1]];
+document.getElementById('pat').innerHTML=PT.map(p=>`<tr><td>${esc(p[0])}${p[4]?' <span class="sw">algoritma</span>':''}</td><td class="n">${esc(p[1])}</td><td class="n">${esc(p[2])}</td><td>${esc(p[3])}</td></tr>`).join('');
+const PB=[["A Novel Calculation Method for Half-Bridge Series Resonant Inverter Circuits in Induction Cooker Designs","Int. J. of Circuit Theory and Applications (Q3), 2026","İndüksiyon ocaklarında yarım köprü seri rezonans evirici devreleri için yeni bir hesaplama yöntemi."],["Enhanced Design of Single-Switch Quasi-Resonant Inverters for Induction Heating","Int. J. of Circuit Theory and Applications (Q3), 2026","Yüksek lisans tezimden: tek anahtarlı yarı rezonanslı eviricilerin indüksiyon ısıtma için geliştirilmiş tasarımı."],["Power Converter Topologies for Induction Heating Cookers","Journal of Science, Architecture and Technology, 2025","İndüksiyon ocakları için güç dönüştürücü topolojilerinin karşılaştırmalı analizi ve performans değerlendirmesi."],["Elektronik Olarak Kontrol Edilebilen Aktif Çentik Filtre Tasarımı","Journal of Science, Architecture and Technology, 2025","Harmonik bastırma ve güç kalitesini iyileştirmek için aktif çentik filtre tasarımı ve kontrolü."]];
+document.getElementById('pubs').innerHTML=PB.map(p=>`<div class="pub"><b>${esc(p[0])}</b><span>${esc(p[1])}</span><p>${esc(p[2])}</p></div>`).join('');
+
+/* stack */
+const S=[["STM32 çevre birimleri",["TIMER","PWM","ADC","DAC","Kesmeler (ISR)","Watchdog (WDT)","UART","RS232","SPI","I2C"]],["Diller",["C","C++","C#","Python","Java","VHDL","MATLAB"]],["Gömülü",["Durum makinesi (FSM)","STM32 HAL","STM32CubeIDE","Keil MDK","PSoC Creator","AVR register","Arduino","PIC (CCS C)","ESP8266 / NodeMCU"]],["IoT ve veri",["MQTT","InfluxDB","Telegraf","MySQL","PostgreSQL","ThingSpeak","Adafruit IO"]],["Uygulama",["C# WinForms","Qt Widgets","PyQt5","Android","Spring Boot","OpenCV","MediaPipe"]],["Donanım ve simülasyon",["Altium Designer","Creepage/clearance, DFM","LTspice","PSIM","PSpice","Simulink","Proteus","Quartus"]],["Atölye ve manyetik",["SMD/THT lehimleme","PCB onarımı","Prototip üretimi","HF trafo ve rezonans bobini tasarımı","Endüktans/kuplaj testleri","BOM yönetimi"]],["Doğrulama",["Osiloskop + akım/dif. prob","Güç analizörü","Termal kamera","LISN / EMI alıcı","LCR metre"]],["Süreç",["EN 55014-1/-2","IATF 16949","APQP/PPAP","D-FMEA / P-FMEA","SPC / MSA","NPD","DFM","Git"]]];
+document.getElementById('stk').innerHTML=S.map(s=>`<div class="sk"><h3>${esc(s[0])}</h3><div>${s[1].map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`).join('');
+
+const C=[["EMC Days","Würth Elektronik · 2025"],["STM32CubeIDE ve HAL ile STM32 programlama","Udemy · 2022"],["Python 201","Turkcell Geleceği Yazanlar · 2022"],["Arduino 201","Turkcell Geleceği Yazanlar · 2022"],["Nesnelerin İnterneti ve Güvenliği","BTK Akademi · 2022"],["Python Eğitimi","İstanbul İşletme Enstitüsü · 2020"],["IATF 16949 ve ISO 19011 İç Denetçi","Nova Akademi · 2022"],["APQP-PPAP, D-FMEA, P-FMEA, SPC, MSA","Nova Akademi · 2023"],["Risk bazlı süreç yönetimi","Nova Akademi · 2022"],["Smart Relay ve Micro PLC","Elginkan Vakfı · 2021"],["İngilizce eğitimi","İstanbul İşletme Enstitüsü · 2020"]];
+document.getElementById('certs').innerHTML=C.map(c=>`<li>${esc(c[0])}<small>${esc(c[1])}</small></li>`).join('');
+}
+</script>
+</body>
+</html>
