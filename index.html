@@ -54,7 +54,7 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
 <style>
 .hero{background:var(--mask);color:var(--silk);padding-bottom:0}
 .hero .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px;align-items:center}
-.ava{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #e0a15a}
+.ava{width:150px;height:150px;border-radius:50%;object-fit:cover;border:4px solid #e0a15a}
 .hero h1{font-size:clamp(34px,5vw,54px)}
 .hero .role{font-size:clamp(17px,2vw,20px);color:#cfe0d6;margin-top:10px;max-width:62ch}
 .cta{display:flex;flex-direction:column;gap:10px}
@@ -67,7 +67,7 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
 .board svg text{font-family:"IBM Plex Mono",monospace;fill:#eef3ee}
 .pulse{animation:flow 2.4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-60}}
-@media(max-width:760px){.hero .top{grid-template-columns:auto minmax(0,1fr)}.cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.ava{width:76px;height:76px}}
+@media(max-width:760px){.hero .top{grid-template-columns:auto minmax(0,1fr)}.cta{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}.ava{width:96px;height:96px}}
 </style>
 <header class="band hero" id="top"><div class="wrap">
   <div class="top">
@@ -102,12 +102,12 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
 .exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
 .co b{display:block;font-size:20px}.co span{color:var(--mute);font-size:15px}
 .roles{border-left:2px solid var(--line);padding-left:22px;display:grid;gap:22px}
-.role{position:relative}
-.role::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cu)}
-.role h3{font-size:18px}
-.role .d{font-size:14px;color:var(--mute);white-space:nowrap}
-.role ul{margin:8px 0 0;padding-left:18px;font-size:15.5px}
-.role li{margin:4px 0}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--cu)}
+.job h3{font-size:18px}
+.job .d{font-size:14px;color:var(--mute);white-space:nowrap}
+.job ul{margin:8px 0 0;padding-left:18px;font-size:15.5px}
+.job li{margin:4px 0}
 @media(max-width:820px){.exp{grid-template-columns:1fr}}
 </style>
 <section class="band" id="deneyim"><div class="wrap exp">
@@ -118,16 +118,16 @@ code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14px}
     <p style="margin-top:12px;color:var(--mute)">Dört yılda aday mühendislikten uzman mühendisliğe: indüksiyon ocaklarının elektroniği, firmware'i ve sertifikasyonu.</p>
   </div>
   <div class="roles">
-    <div class="role"><h3>Uzman AR-GE Elektrik-Elektronik Mühendisi</h3><span class="d">01/2026 – 11/2026</span>
+    <div class="job"><h3>Uzman AR-GE Elektrik-Elektronik Mühendisi</h3><span class="d">01/2026 – 11/2026</span>
       <ul><li>Seri üretim indüksiyon ocaklarında donanım, C/C++ firmware, güvenlik doğrulaması ve teknik dokümantasyonu yürüttüm; tasarladığım ev tipi model 300'den fazla adetle seri üretime girdi.</li>
       <li>İki farklı evirici topolojisini teorik olarak analiz edip LTspice, PSIM, PSpice ve prototip testleriyle doğruladım; IGBT gate-drive devrelerini SOA, verim ve güvenilirliğe göre optimize ettim.</li>
       <li>Sıcaklığa bağlı fan kontrolü ve sabit NTC tanıma algoritmalarını geliştirdim; ikisi de patent başvurusuna dönüştü.</li>
       <li>EMC/EMI filtre, PCB yerleşimi ve topraklama iyileştirmeleriyle tasarımların EFT/Burst ve Surge bağışıklık testlerini geçmesini sağladım; arızalarda kök neden analizi yapıp revizyonları uyguladım.</li></ul></div>
-    <div class="role"><h3>AR-GE Elektrik-Elektronik Mühendisi</h3><span class="d">03/2023 – 01/2026</span>
+    <div class="job"><h3>AR-GE Elektrik-Elektronik Mühendisi</h3><span class="d">03/2023 – 01/2026</span>
       <ul><li>STM32 ve Cypress PSoC üzerinde C/C++ ile firmware ve kullanıcı arayüzü geliştirdim; ocak ve arayüz kartları arasında UART, RS232, SPI ve I2C haberleşmesi kurdum.</li>
       <li>Altium'da çok katmanlı PCB, DC-DC dönüştürücü, 10–15 W flyback SMPS, EMC filtre ve sargılı eleman tasarladım; prototip, test ve revizyon süreçlerini yönettim.</li>
       <li>EN 55014-1/-2 kapsamında akredite laboratuvarda EMC/EMI sertifikasyon testlerini yürüttüm.</li></ul></div>
-    <div class="role"><h3>AR-GE Aday Mühendisi</h3><span class="d">10/2022 – 03/2023</span>
+    <div class="job"><h3>AR-GE Aday Mühendisi</h3><span class="d">10/2022 – 03/2023</span>
       <ul><li>BLDC motor sürücü devreleri üzerine Ar-Ge; güç elektroniği prototip üretimi, testleri ve dokümantasyonu; yüksek frekanslı sargılı eleman tasarımı.</li></ul></div>
   </div>
 </div></section>
